@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compact Login</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f0f2f5;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .login-card {
+        width: 300px;
+        padding: 30px;
+        background-color: #fff;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        text-align: center;
+    }
+
+    .login-card h2 {
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    .login-card input {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        outline: none;
+    }
+
+    .login-card button {
+        width: 100%;
+        padding: 10px;
+        margin-top: 10px;
+        border: none;
+        border-radius: 6px;
+        background-color: #4a90e2;
+        color: #fff;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .login-card button:hover {
+        background-color: #357ABD;
+    }
+
+    #backBtn {
+        display: none;
+        background-color: #e94e77;
+    }
+
+    #backBtn:hover {
+        background-color: #d73861;
+    }
+</style>
+</head>
+<body>
+
+<div class="login-card" id="loginCard">
+    <h2>Login</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <button id="backBtn" onclick="goBack()">Back</button>
+</div>
+
+<script>
+    function login() {
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+
+        if(username && password) {
+            document.getElementById('loginCard').innerHTML = `
+                <h2>Welcome, ${username}!</h2>
+                <button id="backBtn" onclick="goBack()">Back</button>
+            `;
+        } else {
+            alert('Please enter username and password.');
+        }
+    }
+
+    function goBack() {
+        location.reload();
+    }
+</script>
+
+</body>
+</html>
